@@ -45,18 +45,14 @@ export const LandingPage = () => {
         src: '/im2.jpg',
         caption: 'Premium playing surface',
       },
+      
       {
         id: 'hero-default-3',
-        src: '/img3.webp',
-        caption: 'Ready for competitive play',
-      },
-      {
-        id: 'hero-default-4',
-        src: '/img4.webp',
+        src: '/img.jpg',
         caption: 'Weekend training sessions',
       },
       {
-        id: 'hero-default-5',
+        id: 'hero-default-4',
         src: '/img5.jpg',
         caption: 'High energy match nights',
       },
