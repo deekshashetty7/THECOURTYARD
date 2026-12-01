@@ -2,19 +2,6 @@
 
 This guide provides step-by-step instructions for deploying **thecourtyard** to Render (backend) and Vercel (frontend).
 
----
-
-## 📋 Prerequisites
-
-- GitHub account with repository access
-- Render account (https://render.com)
-- Vercel account (https://vercel.com)
-- MySQL database (hosted provider)
-- Gmail App Password for email verification
-- Cloudinary credentials (optional, for image uploads)
-
----
-
 ## 🚀 Backend Deployment (Render)
 
 ### Step 1: Push Code to GitHub
@@ -59,29 +46,6 @@ CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
 ```
 
-**How to get each credential:**
-
-- **MySQL**: Create a database on your provider and run `server/mysql/schema.sql`
-- **Gmail App Password**: 
-  1. Enable 2FA on Gmail account
-  2. Go to https://myaccount.google.com/apppasswords
-  3. Generate new app password (select Mail + Windows Computer)
-- **JWT_SECRET**: Generate random string: `openssl rand -base64 32`
-- **Cloudinary**: Get from Cloudinary dashboard
-
-### Step 5: Deploy
-1. Click **"Create Web Service"**
-2. Render will automatically build and deploy
-3. Your backend URL will be: `https://thecourtyard-api.onrender.com`
-
-### Step 6: Verify Deployment
-```bash
-curl https://thecourtyard-api.onrender.com/api/health
-```
-Should return: `{"status":"ok"}`
-
----
-
 ## 🌐 Frontend Deployment (Vercel)
 
 ### Step 1: Connect Vercel to GitHub
@@ -124,38 +88,6 @@ git commit -m "Your changes"
 git push origin main
 ```
 
-**Update environment variables:**
-1. Make changes in platform dashboard
-2. Redeploy the service
-3. Most changes take effect immediately; some require restart
 
 ---
 
-## 🔐 Security Best Practices
-
-1. **Never commit `.env` files** - use `.gitignore`
-2. **Rotate JWT_SECRET** regularly in production
-3. **Use strong Gmail app passwords** - save them securely
-4. **Enable HTTPS** - both platforms do this by default
-5. **Set up monitoring** - configure alerts for errors
-6. **Regular backups** - export MySQL data periodically
-7. **CORS protection** - restrict API to known domains only
-
----
-
-## 📞 Support
-
-- **Render Docs**: https://render.com/docs
-- **Vercel Docs**: https://vercel.com/docs
-- **Email**: Support via platform dashboards
-
----
-
-## 🎯 Next Steps
-
-After deployment:
-1. Test all user flows (signup, login, booking)
-2. Monitor error logs for the first 24 hours
-3. Set up automated MySQL backups
-4. Configure monitoring/alerts
-5. Plan maintenance windows
